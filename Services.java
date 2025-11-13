@@ -6,26 +6,23 @@ public class Services {
     
 
 
-    public String add(int id, String task, String status){
+    
+    public void add(int id, String task, String status){
 
         TaskModel newTask = new TaskModel();
-
-        newTask.id = id;
-        newTask.task = task;
-        newTask.status = status;
-
+        newTask.taskModel(id, task, status);
+        
         repository.save(newTask);
 
-        return String.format("Task added sucessfully (ID: %d%n) + (STATUS: %s)",id, status + task);
+        String.format("Task added sucessfully (ID: %d%n) + (STATUS: %s)", newTask.getId(), newTask.getStatus());
     }
 
-    public String update(int id, String task){
-        String conteudoJson = "{"
-                            + "\"ID\":\"1\","
-                            + "\"task\": \"Fulano de Tal\""
-                            + "}";
 
-        }
+    
+
+    public String update(int id, String task){
+       
+        
 
 
         return "Updated";

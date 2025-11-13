@@ -2,26 +2,27 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
+public class Repository {
 
-public class Repository{
-
-    
     private String fileName = "taskCli.json";
-    
 
-    FileWriter fileWriter = new FileWriter(fileName);
+    public void save(TaskModel model) {
+        String conteudoJson = "{"
+                + "\"ID\":\"" + model.getId() + "\","
+                + "\"TASK\": \"" + model.getTask() + "\","
+                + "\"STATUS\": \"" + model.getStatus() + "\""
+                + "}";
 
-    BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
+        try (
 
-    
+                FileWriter fileWriter = new FileWriter(fileName, true);
+                BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
 
-    public TaskModel save(TaskModel model){
-        bufferedWriter.newLine();
-        bufferedWriter.write(model);
-        bufferedWriter.close();
+            bufferedWriter.newLine();
+            bufferedWriter.write(conteudoJson);
+
+        } catch (IOException e) {
+            System.err.println("Erro ao executar o codigo" + e.getMessage());
+        }
     }
-
-
-
-    
 }

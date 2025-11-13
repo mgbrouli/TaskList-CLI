@@ -5,17 +5,11 @@ import java.io.IOException;
 public class TaskCLI {
     public static void main(String[] args) {
 
-        String id = "";
-        String task = "";
-       if(args[0] != null){
-        id = args[0];
-       }
-       if(args[1] != null){
-        task = args[1];
-       }
 
+       Services ser = new Services();
 
-       System.out.println("Argumento 1: "+ id + " Argumento 2: " + task);
+       ser.add(2, "Teste para verificar", "Created");
+
        
     }
 }
